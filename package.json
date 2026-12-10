@@ -1,0 +1,25 @@
+{
+  "name": "bloomstar-events",
+  "version": "1.0.0",
+  "description": "Bloomstar Events & Entertainment — Dual-division Event Planning, Decoration & Ticket Booking Platform",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "events",
+    "entertainment",
+    "ticketing",
+    "decoration",
+    "payhere",
+    "stripe"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "stripe": "^16.0.0"
+  }
+}

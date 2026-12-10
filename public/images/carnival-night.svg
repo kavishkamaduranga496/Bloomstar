@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B132B"/>
+      <stop offset="60%" stop-color="#1C2541"/>
+      <stop offset="100%" stop-color="#3A1C4A"/>
+    </linearGradient>
+    <radialGradient id="wheelGlow" cx="50%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#FF9F1C" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0B132B" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#sky)"/>
+  <rect width="1200" height="720" fill="url(#wheelGlow)"/>
+  <!-- Stars -->
+  <g fill="#FFE8A3" opacity="0.8">
+    <circle cx="130" cy="95" r="2.5"/><circle cx="260" cy="145" r="2"/>
+    <circle cx="420" cy="70" r="3"/><circle cx="820" cy="110" r="2.5"/>
+    <circle cx="980" cy="80" r="3"/><circle cx="1090" cy="170" r="2"/>
+  </g>
+  <!-- Ferris Wheel -->
+  <g transform="translate(600, 320)">
+    <circle r="210" stroke="#FFD166" stroke-width="5" opacity="0.9"/>
+    <circle r="165" stroke="#FF6B6B" stroke-width="3" opacity="0.75"/>
+    <circle r="35" fill="#FFD166" opacity="0.9"/>
+    <g stroke="#4CC9F0" stroke-width="2.5" opacity="0.7">
+      <line x1="0" y1="-210" x2="0" y2="210"/>
+      <line x1="-210" y1="0" x2="210" y2="0"/>
+      <line x1="-148" y1="-148" x2="148" y2="148"/>
+      <line x1="-148" y1="148" x2="148" y2="-148"/>
+    </g>
+    <!-- Gondolas -->
+    <g fill="#FF6B6B" stroke="#FFE8A3" stroke-width="2">
+      <rect x="-14" y="-224" width="28" height="22" rx="6"/>
+      <rect x="196" y="-11" width="28" height="22" rx="6"/>
+      <rect x="-224" y="-11" width="28" height="22" rx="6"/>
+      <rect x="136" y="-160" width="28" height="22" rx="6"/>
+      <rect x="-164" y="-160" width="28" height="22" rx="6"/>
+      <rect x="136" y="136" width="28" height="22" rx="6"/>
+      <rect x="-164" y="136" width="28" height="22" rx="6"/>
+    </g>
+    <!-- Wheel Support -->
+    <line x1="0" y1="0" x2="-150" y2="330" stroke="#8D99AE" stroke-width="10"/>
+    <line x1="0" y1="0" x2="150" y2="330" stroke="#8D99AE" stroke-width="10"/>
+  </g>
+  <!-- Carnival Big Top Tents -->
+  <path d="M80 650 L180 460 L280 650 Z" fill="#E63946"/>
+  <path d="M130 650 L180 460 L230 650 Z" fill="#FFD166"/>
+  <path d="M900 650 L1020 440 L1140 650 Z" fill="#7209B7"/>
+  <path d="M960 650 L1020 440 L1080 650 Z" fill="#4CC9F0"/>
+  <!-- Festive String Lights -->
+  <path d="M0 170 Q300 240 600 170 Q900 100 1200 180" stroke="#FFE8A3" stroke-width="2" fill="none" opacity="0.6"/>
+  <g fill="#FFD166">
+    <circle cx="150" cy="198" r="6"/><circle cx="300" cy="205" r="6"/>
+    <circle cx="450" cy="193" r="6"/><circle cx="750" cy="144" r="6"/>
+    <circle cx="900" cy="138" r="6"/><circle cx="1050" cy="154" r="6"/>
+  </g>
+  <!-- Ground -->
+  <rect x="0" y="640" width="1200" height="80" fill="#0B0914"/>
+</svg>

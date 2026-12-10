@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weddings, Corporate & Celebration Planning — Bloomstar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark">B</div>
+        <div class="brand-text">
+          <strong>BLOOMSTAR</strong>
+          <span>Planning & Decor Division</span>
+        </div>
+      </a>
+
+      <nav id="navLinks" class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="entertainment.html">Entertainment & Tickets</a>
+        <a href="events.html" class="active">Weddings & Events</a>
+        <a href="#consultationFormSection">Book Consultation</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="entertainment.html" class="btn btn-entertainment btn-sm">Festival Tickets</a>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="division-tag tag-celebrations">Division 02 • Celebrations & Corporate</span>
+          <h1>Bespoke Event Planning & Luxury Decoration</h1>
+          <p>
+            From grand floral weddings and milestone birthdays to executive corporate galas,
+            anniversaries, and pastel baby showers — every detail tailored to your story.
+          </p>
+        </div>
+      </div>
+
+      <div id="celebrationFilters" class="filter-bar"></div>
+
+      <div id="packagesGrid" class="card-grid"></div>
+
+      <!-- Consultation & Quote Form -->
+      <section id="consultationFormSection" style="margin-top: 64px;">
+        <div class="panel">
+          <span class="division-tag tag-celebrations">Free Design Consultation</span>
+          <h2 style="margin-bottom: 8px;">Plan Your Upcoming Event With Bloomstar</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;">
+            Share your event date, theme, and guest estimate. Our creative directors will prepare a
+            personalized moodboard and quotation.
+          </p>
+
+          <form id="eventInquiryForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="inqEventType">Event Category</label>
+                <select id="inqEventType" required>
+                  <option value="Wedding">Wedding / Poruwa / Reception</option>
+                  <option value="Birthday">Birthday Celebration</option>
+                  <option value="Anniversary">Anniversary Soirée</option>
+                  <option value="Corporate">Corporate Event / Gala / Launch</option>
+                  <option value="Baby Shower">Baby Shower / Gender Reveal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inqDate">Preferred Event Date</label>
+                <input id="inqDate" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="inqGuests">Estimated Guest Count</label>
+                <input id="inqGuests" type="number" min="10" placeholder="e.g., 150" required />
+              </div>
+              <div class="form-group">
+                <label for="inqBudget">Estimated Budget Range</label>
+                <select id="inqBudget">
+                  <option value="LKR 75,000 – 150,000">LKR 75,000 – 150,000</option>
+                  <option value="LKR 150,000 – 350,000">LKR 150,000 – 350,000</option>
+                  <option value="LKR 350,000 – 750,000">LKR 350,000 – 750,000</option>
+                  <option value="LKR 750,000+ (Grand Luxury)">LKR 750,000+ (Grand Luxury)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="inqVenue">Venue or City Preference</label>
+                <input id="inqVenue" type="text" placeholder="e.g., Shangri-La Colombo / Garden Venue" />
+              </div>
+              <div class="form-group">
+                <label for="inqStyle">Decor Color & Theme Style</label>
+                <input id="inqStyle" type="text" placeholder="e.g., Ivory & Champagne Gold, Botanical" />
+              </div>
+              <div class="form-group">
+                <label for="inqName">Your Full Name</label>
+                <input id="inqName" type="text" placeholder="e.g., Nethmi Silva" required />
+              </div>
+              <div class="form-group">
+                <label for="inqPhone">Phone / WhatsApp Number</label>
+                <input id="inqPhone" type="tel" placeholder="+94 77 123 4567" required />
+              </div>
+              <div class="form-group full">
+                <label for="inqEmail">Email Address</label>
+                <input id="inqEmail" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-group full">
+                <label for="inqNotes">Additional Vision or Special Requests</label>
+                <textarea
+                  id="inqNotes"
+                  rows="3"
+                  placeholder="Tell us about floral arches, lighting, entertainment, or custom installations..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 22px;">
+              <button id="submitInquiryBtn" type="submit" class="btn btn-gold">
+                Request Event Consultation
+              </button>
+            </div>
+          </form>
+
+          <div id="inquiryFeedback"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color: var(--text-primary);">BLOOMSTAR Planning & Decoration</strong>
+        <p style="margin-top: 6px;">Weddings • Birthdays • Anniversaries • Corporate • Baby Showers</p>
+      </div>
+      <div>
+        <a href="entertainment.html">Looking for Music Festival or Carnival Tickets? →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

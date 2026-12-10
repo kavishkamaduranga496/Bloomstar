@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D081D"/>
+      <stop offset="55%" stop-color="#22104A"/>
+      <stop offset="100%" stop-color="#120B26"/>
+    </linearGradient>
+    <radialGradient id="spot1" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#F72585" stop-opacity="0.65"/>
+      <stop offset="55%" stop-color="#7209B7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0D081D" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="spot2" cx="25%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#4CC9F0" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0D081D" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD166" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FFD166" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="stageGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4CC9F0"/>
+      <stop offset="50%" stop-color="#F72585"/>
+      <stop offset="100%" stop-color="#FFD166"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bg)"/>
+  <rect width="1200" height="720" fill="url(#spot1)"/>
+  <rect width="1200" height="720" fill="url(#spot2)"/>
+  <!-- Light Beams -->
+  <polygon points="340,470 160,0 260,0" fill="url(#beam)" opacity="0.5"/>
+  <polygon points="600,470 460,0 740,0" fill="url(#beam)" opacity="0.6"/>
+  <polygon points="860,470 940,0 1040,0" fill="url(#beam)" opacity="0.5"/>
+  <!-- Main Stage Arch -->
+  <path d="M240 500 L280 210 Q600 110 920 210 L960 500 Z" fill="#180D33" stroke="url(#stageGlow)" stroke-width="4" opacity="0.9"/>
+  <path d="M350 500 L380 280 Q600 200 820 280 L850 500 Z" fill="#271452" stroke="#4CC9F0" stroke-width="2" opacity="0.7"/>
+  <!-- LED Equalizer Bars -->
+  <g fill="url(#stageGlow)" opacity="0.85">
+    <rect x="430" y="380" width="20" height="100" rx="6"/>
+    <rect x="465" y="340" width="20" height="140" rx="6"/>
+    <rect x="500" y="310" width="20" height="170" rx="6"/>
+    <rect x="535" y="355" width="20" height="125" rx="6"/>
+    <rect x="570" y="290" width="20" height="190" rx="6"/>
+    <rect x="605" y="325" width="20" height="155" rx="6"/>
+    <rect x="640" y="295" width="20" height="185" rx="6"/>
+    <rect x="675" y="350" width="20" height="130" rx="6"/>
+    <rect x="710" y="320" width="20" height="160" rx="6"/>
+    <rect x="745" y="375" width="20" height="105" rx="6"/>
+  </g>
+  <!-- Stage Deck -->
+  <rect x="140" y="495" width="920" height="28" rx="8" fill="#120924" stroke="#F72585" stroke-width="2"/>
+  <!-- Crowd Silhouettes -->
+  <path d="M0 720 L0 590 Q60 555 110 590 Q170 540 230 585 Q290 545 350 590 Q420 535 490 585 Q555 545 620 590 Q690 535 760 585 Q825 545 890 590 Q960 540 1030 585 Q1110 545 1200 585 L1200 720 Z" fill="#090514"/>
+  <!-- Confetti Particles -->
+  <g opacity="0.85">
+    <circle cx="210" cy="180" r="5" fill="#FFD166"/>
+    <circle cx="320" cy="120" r="4" fill="#4CC9F0"/>
+    <circle cx="480" cy="95" r="6" fill="#F72585"/>
+    <circle cx="710" cy="110" r="5" fill="#FFD166"/>
+    <circle cx="880" cy="160" r="4" fill="#4CC9F0"/>
+    <circle cx="990" cy="210" r="6" fill="#F72585"/>
+    <circle cx="150" cy="310" r="4" fill="#FFD166"/>
+    <circle cx="1050" cy="290" r="5" fill="#4CC9F0"/>
+  </g>
+</svg>

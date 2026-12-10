@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="bgWed" x1="0" y1="0" x2="1200" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1614"/>
+      <stop offset="50%" stop-color="#2E211D"/>
+      <stop offset="100%" stop-color="#181210"/>
+    </linearGradient>
+    <radialGradient id="amberGlow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#E9C46A" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#D4A373" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#1E1614" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3D999"/>
+      <stop offset="100%" stop-color="#B08948"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" fill="url(#bgWed)"/>
+  <rect width="1200" height="720" fill="url(#amberGlow)"/>
+  <!-- Chandelier Draping -->
+  <path d="M0 0 Q300 180 600 90 Q900 180 1200 0" stroke="#F4EDE4" stroke-width="3" fill="none" opacity="0.35"/>
+  <g transform="translate(600, 95)" fill="#F9E5B4" opacity="0.9">
+    <ellipse cx="0" cy="0" rx="90" ry="18" stroke="url(#goldStroke)" stroke-width="3" fill="none"/>
+    <circle cx="-55" cy="18" r="4"/><circle cx="-25" cy="24" r="4"/><circle cx="0" cy="26" r="5"/>
+    <circle cx="25" cy="24" r="4"/><circle cx="55" cy="18" r="4"/>
+  </g>
+  <!-- Floral Arch -->
+  <path d="M330 620 L330 330 A270 250 0 0 1 870 330 L870 620" stroke="url(#goldStroke)" stroke-width="10" fill="none"/>
+  <path d="M365 620 L365 340 A235 215 0 0 1 835 340 L835 620" stroke="#F4E8DC" stroke-width="3" fill="none" opacity="0.5"/>
+  <!-- Blush & Ivory Floral Clusters -->
+  <g opacity="0.95">
+    <circle cx="340" cy="290" r="38" fill="#F6E9DF"/><circle cx="375" cy="240" r="32" fill="#E9B8B0"/>
+    <circle cx="425" cy="195" r="36" fill="#FAF2EB"/><circle cx="490" cy="145" r="30" fill="#E9B8B0"/>
+    <circle cx="600" cy="105" r="42" fill="#FAF2EB"/><circle cx="555" cy="120" r="28" fill="#D4A373"/>
+    <circle cx="645" cy="120" r="28" fill="#E9B8B0"/><circle cx="710" cy="145" r="30" fill="#FAF2EB"/>
+    <circle cx="775" cy="195" r="36" fill="#E9B8B0"/><circle cx="825" cy="240" r="32" fill="#F6E9DF"/>
+    <circle cx="860" cy="290" r="38" fill="#E9B8B0"/>
+  </g>
+  <!-- Stage Platform & Candlelight -->
+  <rect x="260" y="590" width="680" height="45" rx="8" fill="#2A1F1B" stroke="url(#goldStroke)" stroke-width="2"/>
+  <g fill="#FFE49E">
+    <rect x="420" y="545" width="12" height="45" rx="3"/><circle cx="426" cy="537" r="7" opacity="0.85"/>
+    <rect x="480" y="555" width="12" height="35" rx="3"/><circle cx="486" cy="547" r="7" opacity="0.85"/>
+    <rect x="708" y="555" width="12" height="35" rx="3"/><circle cx="714" cy="547" r="7" opacity="0.85"/>
+    <rect x="768" y="545" width="12" height="45" rx="3"/><circle cx="774" cy="537" r="7" opacity="0.85"/>
+  </g>
+  <!-- Elegant Seating Silhouettes -->
+  <rect x="0" y="635" width="1200" height="85" fill="#120D0B"/>
+</svg>
