@@ -18,16 +18,16 @@
       <a href="index.html" class="brand-logo">
         <div class="brand-mark">B</div>
         <div class="brand-text">
-          <strong>BLOOMSTAR</strong>
-          <span>Events & Entertainment</span>
+          <strong data-setting="brandName">BLOOMSTAR</strong>
+          <span>Events &amp; Entertainment</span>
         </div>
       </a>
 
       <nav id="navLinks" class="nav-links">
         <a href="index.html" class="active">Home</a>
-        <a href="entertainment.html">Entertainment & Tickets</a>
-        <a href="events.html">Weddings & Events</a>
-        <a href="events.html#consultationFormSection">Book Consultation</a>
+        <a href="entertainment.html">Entertainment &amp; Tickets</a>
+        <a href="events.html">Weddings &amp; Events</a>
+        <a href="gallery.html">Our Work (Gallery)</a>
       </nav>
 
       <div class="nav-actions">
@@ -42,9 +42,9 @@
     <section class="hero">
       <div class="container">
         <div class="hero-intro">
-          <div class="eyebrow">✦ Two Signature Divisions Under One Roof</div>
-          <h1>Unforgettable Festivals. Timeless Celebrations.</h1>
-          <p>
+          <div class="eyebrow" data-setting="heroEyebrow">✦ Two Signature Divisions Under One Roof</div>
+          <h1 data-setting="heroTitle">Unforgettable Festivals. Timeless Celebrations.</h1>
+          <p data-setting="heroSubtitle">
             From high-energy music festivals and grand carnivals with instant online ticketing, to
             bespoke weddings, birthdays, corporate galas, and luxury event styling.
           </p>
@@ -61,7 +61,7 @@
             <div class="division-overlay"></div>
             <div class="division-content">
               <span class="division-tag tag-entertainment">Division 01 • Live Entertainment</span>
-              <h2>Festivals, Carnivals & Concerts</h2>
+              <h2>Festivals, Carnivals &amp; Concerts</h2>
               <p>
                 Experience flagship music festivals, illuminated night carnivals, and live EDM
                 arenas. Reserve General, VIP, or Backstage passes online in seconds.
@@ -72,7 +72,7 @@
                 <span class="pill">Live DJ Nights</span>
                 <span class="pill">Instant E-Tickets</span>
               </div>
-              <a href="entertainment.html" class="btn btn-entertainment">Explore & Book Tickets →</a>
+              <a href="entertainment.html" class="btn btn-entertainment">Explore &amp; Book Tickets →</a>
             </div>
           </article>
 
@@ -85,8 +85,8 @@
             />
             <div class="division-overlay"></div>
             <div class="division-content">
-              <span class="division-tag tag-celebrations">Division 02 • Planning & Decoration</span>
-              <h2>Weddings, Private & Corporate Events</h2>
+              <span class="division-tag tag-celebrations">Division 02 • Planning &amp; Decoration</span>
+              <h2>Weddings, Private &amp; Corporate Events</h2>
               <p>
                 Bespoke floral design, luxury stage architecture, thematic styling, and full
                 end-to-end event coordination crafted around your vision.
@@ -98,7 +98,7 @@
                 <span class="pill">Corporate Galas</span>
                 <span class="pill">Baby Showers</span>
               </div>
-              <a href="events.html" class="btn btn-gold">Explore Planning & Decor →</a>
+              <a href="events.html" class="btn btn-gold">Explore Planning &amp; Decor →</a>
             </div>
           </article>
         </div>
@@ -133,7 +133,7 @@
             <h2>Upcoming Entertainment Events</h2>
             <p>Select your pass tier and check out securely with instant E-Ticket delivery.</p>
           </div>
-          <a href="entertainment.html" class="btn btn-outline">View All Festivals & Carnivals</a>
+          <a href="entertainment.html" class="btn btn-outline">View All Festivals &amp; Carnivals</a>
         </div>
 
         <div id="homeEventsPreview" class="card-grid"></div>
@@ -145,7 +145,7 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="division-tag tag-celebrations">Planning & Styling</span>
+            <span class="division-tag tag-celebrations">Planning &amp; Styling</span>
             <h2>Signature Celebration Packages</h2>
             <p>Curated planning and decoration experiences for life’s milestone moments.</p>
           </div>
@@ -155,18 +155,35 @@
         <div id="homePackagesPreview" class="card-grid"></div>
       </div>
     </section>
+
+    <!-- Completed Events Portfolio Showcase -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="division-tag tag-celebrations">Portfolio Showcase</span>
+            <h2>Our Recent Completed Events</h2>
+            <p>See real weddings, birthdays, corporate galas, and festivals brought to life by Bloomstar.</p>
+          </div>
+          <a href="gallery.html" class="btn btn-gold">Browse Full Photo Gallery →</a>
+        </div>
+
+        <div id="homeGalleryPreview" class="card-grid"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong style="color: var(--text-primary);">BLOOMSTAR Events & Entertainment</strong>
-        <p style="margin-top: 6px;">Colombo, Sri Lanka • hello@bloomstarevents.com</p>
+        <strong data-setting="brandName" style="color: var(--text-primary);">BLOOMSTAR</strong>
+        <p data-setting="contactLine" style="margin-top: 6px;">Colombo, Sri Lanka • hello@bloomstarevents.com</p>
       </div>
       <div style="display: flex; gap: 20px; flex-wrap: wrap;">
         <a href="entertainment.html">Book Festival Tickets</a>
-        <a href="events.html">Weddings & Corporate Events</a>
-        <a href="events.html#consultationFormSection">Request Custom Quote</a>
+        <a href="events.html">Weddings &amp; Corporate Events</a>
+        <a href="gallery.html">Event Gallery</a>
+        <a href="admin.html">Admin Dashboard</a>
       </div>
     </div>
   </footer>
@@ -175,21 +192,12 @@
   <script src="js/app.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async () => {
-      await BloomstarApp.checkBackendHealth();
-      let events = window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
-      let packages = window.BLOOMSTAR_FALLBACK_DATA.celebrationPackages;
+      const siteData = await BloomstarApp.fetchSiteData();
+      BloomstarApp.applyBrandSettings(siteData.settings);
 
-      if (BloomstarApp.isBackendAvailable) {
-        try {
-          const [evRes, pkRes] = await Promise.all([fetch("/api/events"), fetch("/api/packages")]);
-          const evData = await evRes.json();
-          const pkData = await pkRes.json();
-          if (evData.events?.length) events = evData.events;
-          if (pkData.packages?.length) packages = pkData.packages;
-        } catch {
-          // Use fallback data
-        }
-      }
+      const events = siteData.events || [];
+      const packages = siteData.packages || [];
+      const gallery = siteData.gallery || [];
 
       const evContainer = document.getElementById("homeEventsPreview");
       if (evContainer) {
@@ -233,7 +241,7 @@
                   <span class="card-badge">${pkg.category}</span>
                 </div>
                 <div class="card-body">
-                  <div class="card-meta">Planning & Decoration</div>
+                  <div class="card-meta">Planning &amp; Decoration</div>
                   <h3>${pkg.title}</h3>
                   <p>${pkg.description}</p>
                   <div class="card-footer">
@@ -243,6 +251,28 @@
                     </div>
                     <a href="events.html" class="btn btn-gold btn-sm">Explore</a>
                   </div>
+                </div>
+              </article>
+            `
+          )
+          .join("");
+      }
+
+      const galContainer = document.getElementById("homeGalleryPreview");
+      if (galContainer) {
+        galContainer.innerHTML = gallery
+          .slice(0, 3)
+          .map(
+            (item) => `
+              <article class="card">
+                <div class="card-media">
+                  <img src="${item.imageUrl}" alt="${item.title}" />
+                  <span class="card-badge">${item.category}</span>
+                </div>
+                <div class="card-body">
+                  <div class="card-meta">${BloomstarApp.formatDate(item.eventDate)} • ${item.location}</div>
+                  <h3>${item.title}</h3>
+                  <p>${item.description || ""}</p>
                 </div>
               </article>
             `

@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 const db = require("./db");
 const payments = require("./payments");
+const auth = require("./auth");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -42,8 +43,8 @@ app.post("/api/payments/stripe-webhook", express.raw({ type: "application/json" 
   res.json({ received: true });
 });
 
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: "12mb" }));
+app.use(express.urlencoded({ extended: true, limit: "12mb" }));
 app.use(express.static(path.join(__dirname, "..", "public")));
 
 app.get("/api/health", (req, res) => {
@@ -57,6 +58,23 @@ app.get("/api/health", (req, res) => {
       process.env.STRIPE_SECRET_KEY && !process.env.STRIPE_SECRET_KEY.startsWith("sk_test_your_")
     )
   });
+});
+
+app.get("/api/site-data", (req, res) => {
+  res.json({
+    settings: db.getSiteSettings(),
+    gallery: db.getGalleryItems(),
+    events: db.getEntertainmentEvents(),
+    packages: db.getCelebrationPackages()
+  });
+});
+
+app.get("/api/settings", (req, res) => {
+  res.json({ settings: db.getSiteSettings() });
+});
+
+app.get("/api/gallery", (req, res) => {
+  res.json({ items: db.getGalleryItems() });
 });
 
 app.get("/api/events", (req, res) => {
@@ -182,6 +200,95 @@ app.post("/api/inquiries", (req, res) => {
   } catch (err) {
     res.status(400).json({ error: err.message || "Could not save event inquiry." });
   }
+});
+
+// ---------------- Admin Dashboard APIs ----------------
+
+app.post("/api/admin/login", (req, res) => {
+  const { password } = req.body || {};
+  if (!auth.verifyPassword(password)) {
+    return res.status(401).json({ error: "Incorrect admin password." });
+  }
+  const token = auth.signAdminToken();
+  res.json({ token });
+});
+
+app.get("/api/admin/overview", auth.requireAdmin, (req, res) => {
+  res.json({
+    settings: db.getSiteSettings(),
+    gallery: db.getGalleryItems(),
+    events: db.getEntertainmentEvents(),
+    packages: db.getCelebrationPackages(),
+    bookings: db.getAllBookings(),
+    inquiries: db.getAllInquiries()
+  });
+});
+
+app.put("/api/admin/settings", auth.requireAdmin, (req, res) => {
+  const settings = db.updateSiteSettings(req.body || {});
+  res.json({ settings });
+});
+
+app.post("/api/admin/gallery", auth.requireAdmin, (req, res) => {
+  try {
+    const { title, category, eventDate, location, description, imageDataUrl, imageUrl } = req.body || {};
+    if (!title || !category) {
+      return res.status(400).json({ error: "Please enter an event title and category." });
+    }
+    const item = db.addGalleryItem({
+      title,
+      category,
+      eventDate,
+      location,
+      description,
+      imageDataUrl,
+      imageUrl
+    });
+    res.status(201).json({ item });
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Could not upload event photo." });
+  }
+});
+
+app.delete("/api/admin/gallery/:id", auth.requireAdmin, (req, res) => {
+  const ok = db.deleteGalleryItem(req.params.id);
+  if (!ok) return res.status(404).json({ error: "Gallery item not found." });
+  res.json({ deleted: true });
+});
+
+app.post("/api/admin/events", auth.requireAdmin, (req, res) => {
+  try {
+    const { title, date, venue } = req.body || {};
+    if (!title || !date || !venue) {
+      return res.status(400).json({ error: "Event title, date, and venue are required." });
+    }
+    const event = db.addEntertainmentEvent(req.body);
+    res.status(201).json({ event });
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Could not create entertainment event." });
+  }
+});
+
+app.delete("/api/admin/events/:id", auth.requireAdmin, (req, res) => {
+  const ok = db.deleteEntertainmentEvent(req.params.id);
+  if (!ok) return res.status(404).json({ error: "Event not found." });
+  res.json({ deleted: true });
+});
+
+app.put("/api/admin/packages/:id", auth.requireAdmin, (req, res) => {
+  try {
+    const updated = db.updateCelebrationPackage(req.params.id, req.body || {});
+    if (!updated) return res.status(404).json({ error: "Package not found." });
+    res.json({ pkg: updated });
+  } catch (err) {
+    res.status(400).json({ error: err.message || "Could not update package." });
+  }
+});
+
+app.patch("/api/admin/inquiries/:id", auth.requireAdmin, (req, res) => {
+  const updated = db.updateInquiryStatus(req.params.id, req.body?.status || "contacted");
+  if (!updated) return res.status(404).json({ error: "Inquiry not found." });
+  res.json({ inquiry: updated });
 });
 
 app.listen(PORT, () => {

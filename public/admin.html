@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Bloomstar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-mark">B</div>
+        <div class="brand-text">
+          <strong>BLOOMSTAR</strong>
+          <span>Admin Control Panel</span>
+        </div>
+      </a>
+
+      <nav id="navLinks" class="nav-links">
+        <a href="index.html">View Live Website</a>
+        <a href="gallery.html">Our Work (Gallery)</a>
+        <a href="entertainment.html">Entertainment</a>
+        <a href="events.html">Events &amp; Decor</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="adminLogoutBtn" class="btn btn-outline btn-sm" style="display: none;">Sign Out</button>
+        <button id="menuToggle" class="menu-toggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div id="adminModeBanner" class="status-banner">
+        <span>Checking server connection...</span>
+      </div>
+
+      <!-- Login Card -->
+      <section id="adminLoginSection" class="panel" style="max-width: 480px; margin: 24px auto;">
+        <span class="division-tag tag-celebrations">Owner Access</span>
+        <h1 style="font-size: 1.9rem; margin-bottom: 8px;">Bloomstar Admin Login</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.92rem;">
+          Sign in to upload completed event photos, add music festivals, update package prices,
+          and manage customer bookings.
+        </p>
+
+        <form id="adminLoginForm">
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="adminPasswordInput">Admin Password</label>
+            <input
+              id="adminPasswordInput"
+              type="password"
+              placeholder="Enter admin password"
+              required
+            />
+            <span style="font-size: 0.78rem; color: var(--text-muted);">
+              Default local password: <code>bloomstar-admin</code> (change in <code>.env</code> before going live).
+            </span>
+          </div>
+          <p id="adminLoginError" style="color: var(--danger); font-size: 0.86rem; margin-bottom: 12px;"></p>
+          <button type="submit" class="btn btn-gold" style="width: 100%;">Unlock Dashboard</button>
+        </form>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section id="adminDashboardSection" style="display: none;">
+        <div class="section-header" style="margin-bottom: 20px;">
+          <div>
+            <span class="division-tag tag-celebrations">Management Console</span>
+            <h1>Manage Website, Photos &amp; Bookings</h1>
+          </div>
+        </div>
+
+        <div class="admin-tabs">
+          <button type="button" class="admin-tab-btn active" data-tab="tabGallery">
+            1. Upload Event Photos (Gallery)
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tabEntertainment">
+            2. Entertainment &amp; Tickets
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tabPackages">
+            3. Event Packages &amp; Prices
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tabBookings">
+            4. Bookings &amp; Inquiries
+          </button>
+          <button type="button" class="admin-tab-btn" data-tab="tabSettings">
+            5. Website Texts &amp; Contact
+          </button>
+        </div>
+
+        <!-- TAB 1: GALLERY PHOTO UPLOADER -->
+        <div id="tabGallery" class="admin-panel active">
+          <div class="panel" style="margin-bottom: 28px;">
+            <h2 style="margin-bottom: 8px;">Upload Completed Event Photos</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+              Finished a Wedding, Birthday, Corporate Event, or Festival? Upload photos here so
+              clients can browse your real work permanently on the website.
+            </p>
+
+            <form id="galleryUploadForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="galTitle">Event Title</label>
+                  <input id="galTitle" type="text" placeholder="e.g., Dilshan &amp; Kavindi Royal Wedding" required />
+                </div>
+                <div class="form-group">
+                  <label for="galCategory">Event Category</label>
+                  <select id="galCategory" required>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Baby Shower">Baby Shower</option>
+                    <option value="Music Festival">Music Festival</option>
+                    <option value="Carnival">Carnival</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="galDate">Event Date</label>
+                  <input id="galDate" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="galLocation">Venue / City</label>
+                  <input id="galLocation" type="text" placeholder="e.g., Shangri-La Colombo" required />
+                </div>
+                <div class="form-group full">
+                  <label for="galDesc">Event Highlights / Story</label>
+                  <textarea id="galDesc" rows="2" placeholder="Describe the floral theme, guest count, lighting, or highlights..."></textarea>
+                </div>
+                <div class="form-group full">
+                  <label>Select Photo(s) from Computer or Phone</label>
+                  <label class="upload-dropzone" for="galFileInput">
+                    <strong>Click here to choose event photo(s)</strong> (JPG, PNG, WEBP — multiple allowed)
+                    <input id="galFileInput" type="file" accept="image/*" multiple style="display: none;" />
+                    <div id="galPreviewWrap"></div>
+                  </label>
+                </div>
+              </div>
+
+              <div style="margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                <button id="galUploadBtn" type="submit" class="btn btn-gold">
+                  Upload &amp; Publish Photos
+                </button>
+                <span id="galUploadStatus" style="font-size: 0.88rem; color: var(--text-secondary);"></span>
+              </div>
+            </form>
+          </div>
+
+          <h3 style="margin-bottom: 16px;">Published Gallery Photos</h3>
+          <div id="adminGalleryList" class="card-grid"></div>
+        </div>
+
+        <!-- TAB 2: ENTERTAINMENT EVENTS -->
+        <div id="tabEntertainment" class="admin-panel">
+          <div class="panel" style="margin-bottom: 28px;">
+            <h2 style="margin-bottom: 8px;">Add New Festival / Carnival / Concert</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 18px;">
+              Publish a new entertainment event to the live ticket booking page.
+            </p>
+            <form id="addEventForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="evTitle">Event Name</label>
+                  <input id="evTitle" type="text" placeholder="e.g., Summer Glow Music Festival" required />
+                </div>
+                <div class="form-group">
+                  <label for="evCategory">Category</label>
+                  <select id="evCategory">
+                    <option value="Music Festival">Music Festival</option>
+                    <option value="Carnival">Carnival</option>
+                    <option value="Concert">Concert</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="evDate">Date</label>
+                  <input id="evDate" type="date" required />
+                </div>
+                <div class="form-group">
+                  <label for="evTime">Time</label>
+                  <input id="evTime" type="text" value="4:00 PM – 11:30 PM" required />
+                </div>
+                <div class="form-group">
+                  <label for="evVenue">Venue</label>
+                  <input id="evVenue" type="text" placeholder="e.g., Viharamahadevi Open Air" required />
+                </div>
+                <div class="form-group">
+                  <label for="evBadge">Badge Label</label>
+                  <input id="evBadge" type="text" value="Tickets Selling Fast" />
+                </div>
+                <div class="form-group">
+                  <label for="evGenPrice">General Ticket Price (LKR)</label>
+                  <input id="evGenPrice" type="number" value="3500" min="100" required />
+                </div>
+                <div class="form-group">
+                  <label for="evVipPrice">VIP Ticket Price (LKR)</label>
+                  <input id="evVipPrice" type="number" value="9500" min="100" required />
+                </div>
+                <div class="form-group full">
+                  <label for="evDesc">Description</label>
+                  <textarea id="evDesc" rows="2" placeholder="Artist lineup, rides, food stalls, stage highlights..."></textarea>
+                </div>
+                <div class="form-group full">
+                  <label for="evPosterInput">Event Poster Image (Optional)</label>
+                  <input id="evPosterInput" type="file" accept="image/*" />
+                </div>
+              </div>
+              <div style="margin-top: 18px;">
+                <button type="submit" class="btn btn-entertainment">Publish Entertainment Event</button>
+              </div>
+            </form>
+          </div>
+
+          <h3 style="margin-bottom: 16px;">Active Entertainment Events</h3>
+          <div id="adminEventsList" class="card-grid"></div>
+        </div>
+
+        <!-- TAB 3: CELEBRATION PACKAGES -->
+        <div id="tabPackages" class="admin-panel">
+          <div class="panel">
+            <h2 style="margin-bottom: 8px;">Update Event &amp; Decor Packages</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+              Adjust package names, starting prices, and descriptions shown to clients.
+            </p>
+            <div id="adminPackagesList" style="display: grid; gap: 18px;"></div>
+          </div>
+        </div>
+
+        <!-- TAB 4: BOOKINGS & INQUIRIES -->
+        <div id="tabBookings" class="admin-panel">
+          <div class="panel" style="margin-bottom: 24px;">
+            <h2 style="margin-bottom: 8px;">Festival Ticket Bookings</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Booking ID</th>
+                    <th>Event &amp; Pass</th>
+                    <th>Guest</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBookingsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h2 style="margin-bottom: 8px;">Event Consultation Inquiries</h2>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Ref</th>
+                    <th>Event Type &amp; Date</th>
+                    <th>Client &amp; Contact</th>
+                    <th>Budget &amp; Guests</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminInquiriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: WEBSITE SETTINGS -->
+        <div id="tabSettings" class="admin-panel">
+          <div class="panel">
+            <h2 style="margin-bottom: 8px;">Website Headlines &amp; Business Contact</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+              Edit the homepage text and contact details displayed across the site.
+            </p>
+            <form id="siteSettingsForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="setBrandName">Brand Name</label>
+                  <input id="setBrandName" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="setEyebrow">Hero Eyebrow Text</label>
+                  <input id="setEyebrow" type="text" required />
+                </div>
+                <div class="form-group full">
+                  <label for="setHeroTitle">Main Hero Headline</label>
+                  <input id="setHeroTitle" type="text" required />
+                </div>
+                <div class="form-group full">
+                  <label for="setHeroSubtitle">Main Hero Subtitle</label>
+                  <textarea id="setHeroSubtitle" rows="2" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="setPhone">Phone Number</label>
+                  <input id="setPhone" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="setWhatsapp">WhatsApp Number (digits with country code)</label>
+                  <input id="setWhatsapp" type="text" placeholder="94771234567" />
+                </div>
+                <div class="form-group">
+                  <label for="setEmail">Business Email</label>
+                  <input id="setEmail" type="email" required />
+                </div>
+                <div class="form-group">
+                  <label for="setAddress">City / Address</label>
+                  <input id="setAddress" type="text" required />
+                </div>
+              </div>
+              <div style="margin-top: 20px; display: flex; gap: 14px; align-items: center;">
+                <button type="submit" class="btn btn-gold">Save Website Settings</button>
+                <span id="settingsStatus" style="font-size: 0.88rem; color: var(--success);"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

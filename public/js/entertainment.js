@@ -22,10 +22,10 @@ async function loadEntertainmentPage() {
         `;
       }
     } catch {
-      allEvents = window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
+      allEvents = BloomstarApp.getLocalOverrides().events || window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
     }
   } else {
-    allEvents = window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
+    allEvents = BloomstarApp.getLocalOverrides().events || window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
     if (statusBanner) {
       statusBanner.classList.add("offline");
       statusBanner.innerHTML = `

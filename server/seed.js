@@ -1,4 +1,64 @@
 const INITIAL_SEED = {
+  siteSettings: {
+    brandName: "BLOOMSTAR",
+    tagline: "Events & Entertainment",
+    heroEyebrow: "Two Signature Divisions Under One Roof",
+    heroTitle: "Unforgettable Festivals. Timeless Celebrations.",
+    heroSubtitle:
+      "From high-energy music festivals and grand carnivals with instant online ticketing, to bespoke weddings, birthdays, corporate galas, and luxury event styling.",
+    phone: "+94 77 123 4567",
+    whatsapp: "94771234567",
+    email: "hello@bloomstarevents.com",
+    address: "Colombo, Sri Lanka",
+    instagramUrl: "",
+    facebookUrl: ""
+  },
+  galleryItems: [
+    {
+      id: "gal-royal-wedding",
+      title: "Shangri-La Grand Ballroom Floral Wedding",
+      category: "Wedding",
+      eventDate: "2026-11-18",
+      location: "Colombo",
+      description:
+        "320-guest luxury wedding featuring a custom ivory rose ceremony arch, crystal chandeliers, and champagne gold reception tablescapes.",
+      imageUrl: "images/celebration-wedding.svg",
+      createdAt: "2026-11-20T10:00:00.000Z"
+    },
+    {
+      id: "gal-neon-fest",
+      title: "Colombo Twilight Music & Laser Festival",
+      category: "Music Festival",
+      eventDate: "2026-10-25",
+      location: "Lotus Tower Grounds",
+      description:
+        "2,500+ attendees, synchronized 360-degree stage lighting, live electronic acts, and multi-tier VIP hospitality decks.",
+      imageUrl: "images/entertainment-festival.svg",
+      createdAt: "2026-10-26T10:00:00.000Z"
+    },
+    {
+      id: "gal-gala-birthday",
+      title: "21st Milestone Sculptural Gala & Lounge",
+      category: "Birthday",
+      eventDate: "2026-09-12",
+      location: "Cinnamon Grand Terrace",
+      description:
+        "Organic sculptural balloon arch, champagne gold pedestal cake stage, and warm architectural uplighting.",
+      imageUrl: "images/events-gala-decor.svg",
+      createdAt: "2026-09-14T10:00:00.000Z"
+    },
+    {
+      id: "gal-coastal-carnival",
+      title: "Galle Face Starlight Family Carnival",
+      category: "Carnival",
+      eventDate: "2026-08-30",
+      location: "Galle Face Promenade",
+      description:
+        "Illuminated Ferris wheel, boutique game pavilions, street performers, and gourmet food alley.",
+      imageUrl: "images/carnival-night.svg",
+      createdAt: "2026-09-01T10:00:00.000Z"
+    }
+  ],
   entertainmentEvents: [
     {
       id: "evt-neon-pulse",

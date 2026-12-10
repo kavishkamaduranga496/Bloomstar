@@ -9,8 +9,10 @@ yarn-error.log*
 .env.local
 .env.*.local
 
-# Local runtime database (optional - keep seed clean)
+# Local runtime database & uploaded gallery photos
 data/database.json
+public/uploads/*
+!public/uploads/.gitkeep
 
 # OS / Editor artifacts
 .DS_Store

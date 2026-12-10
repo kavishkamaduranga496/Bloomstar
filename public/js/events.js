@@ -2,18 +2,15 @@ let allPackages = [];
 let activeCelebrationCategory = "All";
 
 async function loadCelebrationsPage() {
-  await BloomstarApp.checkBackendHealth();
+  const siteData = await BloomstarApp.fetchSiteData();
+  BloomstarApp.applyBrandSettings(siteData.settings);
+  allPackages = siteData.packages || [];
 
-  if (BloomstarApp.isBackendAvailable) {
-    try {
-      const res = await fetch("/api/packages");
-      const data = await res.json();
-      allPackages = data.packages || [];
-    } catch {
-      allPackages = window.BLOOMSTAR_FALLBACK_DATA.celebrationPackages;
-    }
-  } else {
-    allPackages = window.BLOOMSTAR_FALLBACK_DATA.celebrationPackages;
+  const params = new URLSearchParams(window.location.search);
+  const requestedType = params.get("type");
+  const eventTypeSelect = document.getElementById("inqEventType");
+  if (requestedType && eventTypeSelect) {
+    eventTypeSelect.value = requestedType;
   }
 
   renderPackageFilters();
