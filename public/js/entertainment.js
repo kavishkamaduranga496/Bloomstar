@@ -29,7 +29,7 @@ async function loadEntertainmentPage() {
     if (statusBanner) {
       statusBanner.classList.add("offline");
       statusBanner.innerHTML = `
-        <span><strong>Static Preview Mode:</strong> Start the Node.js server (<code>npm start</code>) for live PayHere / Stripe card processing & database storage. You can still test Sandbox E-Tickets right here!</span>
+        <span>${window.location.hostname.endsWith("github.io") ? "<strong>Instant Sandbox Ticketing Active:</strong> Select any festival or carnival pass below to preview checkout &amp; generate your digital E-Ticket." : "<strong>Static Preview Mode:</strong> Start the Node.js server (<code>npm start</code>) for live PayHere / Stripe card processing &amp; database storage. You can still test Sandbox E-Tickets right here!"}</span>
         <a href="#ticketLookupSection" class="btn btn-outline btn-sm">Verify Ticket</a>
       `;
     }
