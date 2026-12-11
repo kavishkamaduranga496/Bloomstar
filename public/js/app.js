@@ -43,6 +43,13 @@ const BloomstarApp = {
   },
 
   async fetchSiteData() {
+    if (window.BloomstarSupabase?.isConfigured()) {
+      try {
+        return await BloomstarSupabase.fetchSiteData();
+      } catch {
+        // Fallback below if table setup not completed yet
+      }
+    }
     await this.checkBackendHealth();
     if (this.isBackendAvailable) {
       try {

@@ -2,29 +2,53 @@ let adminToken = sessionStorage.getItem("bloomstar_admin_token") || "";
 let adminOverview = null;
 let selectedGalleryDataUrls = [];
 
+function isSupabaseMode() {
+  return Boolean(window.BloomstarSupabase?.isConfigured());
+}
+
 async function initAdminPage() {
   const banner = document.getElementById("adminModeBanner");
-  await BloomstarApp.checkBackendHealth();
+  const emailGroup = document.getElementById("adminEmailGroup");
+  const emailInput = document.getElementById("adminEmailInput");
 
-  if (BloomstarApp.isBackendAvailable) {
+  if (isSupabaseMode()) {
     banner.classList.remove("offline");
     banner.innerHTML = `
-      <span><strong>Server Connected:</strong> Uploaded photos and website edits save permanently to the server &amp; database for all visitors.</span>
+      <span><strong>Supabase Cloud Connected:</strong> Photos upload directly to Supabase Storage and stay permanently online for all visitors!</span>
       <a href="gallery.html" class="btn btn-outline btn-sm">View Public Gallery</a>
     `;
+    if (emailGroup && emailInput) {
+      emailGroup.style.display = "flex";
+      emailInput.required = true;
+    }
   } else {
-    banner.classList.add("offline");
-    banner.innerHTML = `
-      <span><strong>Browser Preview Mode:</strong> Changes here save locally in this browser. Deploy the Node.js server (or connect Firebase) so all customers see your uploaded photos permanently!</span>
-      <a href="gallery.html" class="btn btn-outline btn-sm">View Gallery</a>
-    `;
+    await BloomstarApp.checkBackendHealth();
+    if (BloomstarApp.isBackendAvailable) {
+      banner.classList.remove("offline");
+      banner.innerHTML = `
+        <span><strong>Server Connected:</strong> Uploaded photos and website edits save permanently to the server &amp; database for all visitors.</span>
+        <a href="gallery.html" class="btn btn-outline btn-sm">View Public Gallery</a>
+      `;
+    } else {
+      banner.classList.add("offline");
+      banner.innerHTML = `
+        <span><strong>Preview Mode (Supabase Keys Not Added Yet):</strong> Add your free Supabase URL &amp; Anon Key to <code>public/js/config.js</code> so uploaded photos save permanently online for all customers.</span>
+        <a href="gallery.html" class="btn btn-outline btn-sm">View Gallery</a>
+      `;
+    }
   }
 
   setupTabs();
   setupLogin();
   setupForms();
 
-  if (adminToken) {
+  if (isSupabaseMode()) {
+    const session = await BloomstarSupabase.getSession();
+    if (session) {
+      adminToken = session.access_token;
+      await loadDashboardData();
+    }
+  } else if (adminToken) {
     await loadDashboardData();
   }
 }
@@ -45,7 +69,10 @@ function setupLogin() {
   const errorEl = document.getElementById("adminLoginError");
   const logoutBtn = document.getElementById("adminLogoutBtn");
 
-  logoutBtn.addEventListener("click", () => {
+  logoutBtn.addEventListener("click", async () => {
+    if (isSupabaseMode()) {
+      await BloomstarSupabase.signOut();
+    }
     adminToken = "";
     sessionStorage.removeItem("bloomstar_admin_token");
     document.getElementById("adminDashboardSection").style.display = "none";
@@ -56,9 +83,18 @@ function setupLogin() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     errorEl.textContent = "";
+    const email = document.getElementById("adminEmailInput")?.value.trim() || "";
     const password = document.getElementById("adminPasswordInput").value;
 
-    if (BloomstarApp.isBackendAvailable) {
+    if (isSupabaseMode()) {
+      try {
+        const session = await BloomstarSupabase.signIn(email, password);
+        adminToken = session.access_token;
+        await loadDashboardData();
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    } else if (BloomstarApp.isBackendAvailable) {
       try {
         const res = await fetch("/api/admin/login", {
           method: "POST",
@@ -107,7 +143,14 @@ async function adminFetch(url, options = {}) {
 }
 
 async function loadDashboardData() {
-  if (BloomstarApp.isBackendAvailable) {
+  if (isSupabaseMode()) {
+    try {
+      adminOverview = await BloomstarSupabase.getAdminOverview();
+    } catch (err) {
+      alert(`Could not load Supabase data: ${err.message}`);
+      return;
+    }
+  } else if (BloomstarApp.isBackendAvailable) {
     try {
       adminOverview = await adminFetch("/api/admin/overview");
     } catch {
@@ -154,7 +197,9 @@ function renderGalleryList() {
           <p>${item.description || ""}</p>
           <div class="card-footer">
             <span style="font-size: 0.78rem; color: var(--text-muted);">${item.id}</span>
-            <button type="button" class="btn-danger-sm delete-gal-btn" data-id="${item.id}">Delete Photo</button>
+            <button type="button" class="btn-danger-sm delete-gal-btn" data-id="${item.id}" data-img="${
+              item.imageUrl
+            }">Delete Photo</button>
           </div>
         </div>
       </article>
@@ -166,7 +211,10 @@ function renderGalleryList() {
     btn.addEventListener("click", async () => {
       if (!confirm("Remove this photo from the public website gallery?")) return;
       const id = btn.dataset.id;
-      if (BloomstarApp.isBackendAvailable) {
+      const imageUrl = btn.dataset.img;
+      if (isSupabaseMode()) {
+        await BloomstarSupabase.deleteGalleryItem(id, imageUrl);
+      } else if (BloomstarApp.isBackendAvailable) {
         await adminFetch(`/api/admin/gallery/${encodeURIComponent(id)}`, { method: "DELETE" });
       } else {
         const cms = BloomstarApp.getLocalOverrides();
@@ -209,7 +257,9 @@ function renderEventsList() {
     btn.addEventListener("click", async () => {
       if (!confirm("Delete this entertainment event?")) return;
       const id = btn.dataset.id;
-      if (BloomstarApp.isBackendAvailable) {
+      if (isSupabaseMode()) {
+        await BloomstarSupabase.deleteEntertainmentEvent(id);
+      } else if (BloomstarApp.isBackendAvailable) {
         await adminFetch(`/api/admin/events/${encodeURIComponent(id)}`, { method: "DELETE" });
       } else {
         const cms = BloomstarApp.getLocalOverrides();
@@ -263,7 +313,9 @@ function renderPackagesList() {
         description: form.querySelector("[name='description']").value
       };
 
-      if (BloomstarApp.isBackendAvailable) {
+      if (isSupabaseMode()) {
+        await BloomstarSupabase.updateCelebrationPackage(id, payload);
+      } else if (BloomstarApp.isBackendAvailable) {
         await adminFetch(`/api/admin/packages/${encodeURIComponent(id)}`, {
           method: "PUT",
           body: JSON.stringify(payload)
@@ -333,7 +385,6 @@ function populateSettingsForm() {
 }
 
 function setupForms() {
-  // Gallery file preview & compression
   const galFileInput = document.getElementById("galFileInput");
   const galPreviewWrap = document.getElementById("galPreviewWrap");
 
@@ -353,7 +404,6 @@ function setupForms() {
     }
   });
 
-  // Upload gallery photos
   document.getElementById("galleryUploadForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const statusEl = document.getElementById("galUploadStatus");
@@ -378,7 +428,13 @@ function setupForms() {
       for (let i = 0; i < selectedGalleryDataUrls.length; i++) {
         const title =
           selectedGalleryDataUrls.length > 1 ? `${baseMeta.title} (#${i + 1})` : baseMeta.title;
-        if (BloomstarApp.isBackendAvailable) {
+        if (isSupabaseMode()) {
+          await BloomstarSupabase.addGalleryItem({
+            ...baseMeta,
+            title,
+            imageDataUrl: selectedGalleryDataUrls[i]
+          });
+        } else if (BloomstarApp.isBackendAvailable) {
           await adminFetch("/api/admin/gallery", {
             method: "POST",
             body: JSON.stringify({
@@ -413,7 +469,6 @@ function setupForms() {
     }
   });
 
-  // Add entertainment event
   document.getElementById("addEventForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const posterFile = document.getElementById("evPosterInput").files?.[0];
@@ -432,7 +487,9 @@ function setupForms() {
       imageDataUrl
     };
 
-    if (BloomstarApp.isBackendAvailable) {
+    if (isSupabaseMode()) {
+      await BloomstarSupabase.addEntertainmentEvent(payload);
+    } else if (BloomstarApp.isBackendAvailable) {
       await adminFetch("/api/admin/events", {
         method: "POST",
         body: JSON.stringify(payload)
@@ -477,7 +534,6 @@ function setupForms() {
     await loadDashboardData();
   });
 
-  // Save site settings
   document.getElementById("siteSettingsForm")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const statusEl = document.getElementById("settingsStatus");
@@ -492,7 +548,9 @@ function setupForms() {
       address: document.getElementById("setAddress").value.trim()
     };
 
-    if (BloomstarApp.isBackendAvailable) {
+    if (isSupabaseMode()) {
+      await BloomstarSupabase.updateSiteSettings(payload);
+    } else if (BloomstarApp.isBackendAvailable) {
       await adminFetch("/api/admin/settings", {
         method: "PUT",
         body: JSON.stringify(payload)

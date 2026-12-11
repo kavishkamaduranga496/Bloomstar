@@ -5,34 +5,38 @@ let selectedTier = null;
 
 async function loadEntertainmentPage() {
   const statusBanner = document.getElementById("modeStatusBanner");
-  await BloomstarApp.checkBackendHealth();
+  const siteData = await BloomstarApp.fetchSiteData();
+  BloomstarApp.applyBrandSettings(siteData.settings);
+  allEvents = siteData.events || [];
 
-  if (BloomstarApp.isBackendAvailable) {
-    try {
-      const res = await fetch("/api/events");
-      const data = await res.json();
-      allEvents = data.events || [];
-      if (statusBanner) {
-        statusBanner.classList.remove("offline");
-        statusBanner.innerHTML = `
-          <span><strong>Live Backend Connected:</strong> Payment mode is <code>${
-            BloomstarApp.health?.paymentMode || "sandbox"
-          }</code>. Bookings are stored in the server database.</span>
-          <a href="#ticketLookupSection" class="btn btn-outline btn-sm">Verify Existing Ticket</a>
-        `;
-      }
-    } catch {
-      allEvents = BloomstarApp.getLocalOverrides().events || window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
-    }
-  } else {
-    allEvents = BloomstarApp.getLocalOverrides().events || window.BLOOMSTAR_FALLBACK_DATA.entertainmentEvents;
+  if (window.BloomstarSupabase?.isConfigured()) {
     if (statusBanner) {
-      statusBanner.classList.add("offline");
+      statusBanner.classList.remove("offline");
       statusBanner.innerHTML = `
-        <span>${window.location.hostname.endsWith("github.io") ? "<strong>Instant Sandbox Ticketing Active:</strong> Select any festival or carnival pass below to preview checkout &amp; generate your digital E-Ticket." : "<strong>Static Preview Mode:</strong> Start the Node.js server (<code>npm start</code>) for live PayHere / Stripe card processing &amp; database storage. You can still test Sandbox E-Tickets right here!"}</span>
-        <a href="#ticketLookupSection" class="btn btn-outline btn-sm">Verify Ticket</a>
+        <span><strong>Live Cloud Ticketing Active:</strong> Festivals &amp; ticket bookings sync directly with Supabase Cloud.</span>
+        <a href="#ticketLookupSection" class="btn btn-outline btn-sm">Verify Existing Ticket</a>
       `;
     }
+  } else if (BloomstarApp.isBackendAvailable) {
+    if (statusBanner) {
+      statusBanner.classList.remove("offline");
+      statusBanner.innerHTML = `
+        <span><strong>Live Backend Connected:</strong> Payment mode is <code>${
+          BloomstarApp.health?.paymentMode || "sandbox"
+        }</code>. Bookings are stored in the server database.</span>
+        <a href="#ticketLookupSection" class="btn btn-outline btn-sm">Verify Existing Ticket</a>
+      `;
+    }
+  } else if (statusBanner) {
+    statusBanner.classList.add("offline");
+    statusBanner.innerHTML = `
+      <span>${
+        window.location.hostname.endsWith("github.io")
+          ? "<strong>Instant Sandbox Ticketing Active:</strong> Select any festival or carnival pass below to preview checkout &amp; generate your digital E-Ticket."
+          : "<strong>Static Preview Mode:</strong> Start the Node.js server (<code>npm start</code>) or connect Supabase for cloud storage. You can still test Sandbox E-Tickets right here!"
+      }</span>
+      <a href="#ticketLookupSection" class="btn btn-outline btn-sm">Verify Ticket</a>
+    `;
   }
 
   renderCategoryFilters();
@@ -90,7 +94,7 @@ function renderEventsGrid() {
             <p>${evt.description}</p>
             <ul class="feature-list">
               <li>${evt.venue} (${evt.time})</li>
-              ${evt.highlights.map((h) => `<li>${h}</li>`).join("")}
+              ${(evt.highlights || []).map((h) => `<li>${h}</li>`).join("")}
             </ul>
             <div class="card-footer">
               <div class="price-block">
@@ -245,13 +249,12 @@ function setupModalEvents() {
           await loadEventsRefresh();
         }
       } else {
-        // Offline/Static Sandbox Preview Mode
         const subtotalLkr = selectedTier.priceLkr * payload.quantity;
         const totalLkr = subtotalLkr + Math.round(subtotalLkr * 0.05);
         const totalUsd = Number((selectedTier.priceUsd * payload.quantity * 1.05).toFixed(2));
         const bookingId = `BLM-${Date.now().toString(36).toUpperCase()}`;
 
-        const demoBooking = {
+        const bookingRecord = {
           bookingId,
           eventId: selectedEvent.id,
           eventTitle: selectedEvent.title,
@@ -268,15 +271,24 @@ function setupModalEvents() {
           customerPhone: payload.customerPhone,
           paymentProvider: payload.preferredProvider,
           paymentStatus: "paid",
-          eTicketCode: `ETKT-${bookingId}-DEMO`,
+          eTicketCode: `ETKT-${bookingId}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
           createdAt: new Date().toISOString()
         };
 
-        BloomstarApp.saveLocalBooking(demoBooking);
-        showETicket(
-          demoBooking,
-          "Generated in Static Preview Mode. Run the Node.js backend to connect live PayHere / Stripe keys."
-        );
+        if (window.BloomstarSupabase?.isConfigured()) {
+          await BloomstarSupabase.createBooking(bookingRecord);
+          BloomstarApp.saveLocalBooking(bookingRecord);
+          showETicket(
+            bookingRecord,
+            "Booking saved in Supabase Cloud! Present your Booking ID or Gate Scan Code at the entrance."
+          );
+        } else {
+          BloomstarApp.saveLocalBooking(bookingRecord);
+          showETicket(
+            bookingRecord,
+            "Generated in Static Preview Mode. Run the Node.js backend to connect live PayHere / Stripe keys."
+          );
+        }
       }
     } catch (err) {
       errorEl.textContent = err.message;
@@ -365,7 +377,11 @@ function setupTicketLookup() {
     resultBox.innerHTML = `<p style="color:var(--text-secondary);">Searching for booking...</p>`;
     let booking = null;
 
-    if (BloomstarApp.isBackendAvailable) {
+    if (window.BloomstarSupabase?.isConfigured()) {
+      booking = await BloomstarSupabase.lookupBooking(id);
+    }
+
+    if (!booking && BloomstarApp.isBackendAvailable) {
       try {
         const res = await fetch(`/api/bookings/${encodeURIComponent(id)}`);
         if (res.ok) {

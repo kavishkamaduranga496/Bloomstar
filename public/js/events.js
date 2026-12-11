@@ -120,7 +120,14 @@ function setupInquiryForm() {
 
     try {
       let inquiry;
-      if (BloomstarApp.isBackendAvailable) {
+      if (window.BloomstarSupabase?.isConfigured()) {
+        inquiry = {
+          inquiryId: `INQ-${Date.now().toString(36).toUpperCase()}`,
+          ...payload,
+          status: "received"
+        };
+        await BloomstarSupabase.createInquiry(inquiry);
+      } else if (BloomstarApp.isBackendAvailable) {
         const res = await fetch("/api/inquiries", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
