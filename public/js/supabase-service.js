@@ -1,14 +1,30 @@
 const BloomstarSupabase = {
   client: null,
 
-  isConfigured() {
+  hasKeys() {
     const cfg = window.BLOOMSTAR_CONFIG || {};
     return Boolean(
       cfg.SUPABASE_URL &&
         cfg.SUPABASE_ANON_KEY &&
-        cfg.SUPABASE_URL.startsWith("https://") &&
-        window.supabase?.createClient
+        cfg.SUPABASE_URL.startsWith("https://")
     );
+  },
+
+  async ensureSdkLoaded() {
+    if (!this.hasKeys()) return false;
+    if (window.supabase?.createClient) return true;
+
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js";
+      script.onload = () => resolve(Boolean(window.supabase?.createClient));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  },
+
+  isConfigured() {
+    return Boolean(this.hasKeys() && window.supabase?.createClient);
   },
 
   getClient() {

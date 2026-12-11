@@ -11,6 +11,10 @@ async function initAdminPage() {
   const emailGroup = document.getElementById("adminEmailGroup");
   const emailInput = document.getElementById("adminEmailInput");
 
+  if (window.BloomstarSupabase?.hasKeys?.()) {
+    await BloomstarSupabase.ensureSdkLoaded();
+  }
+
   if (isSupabaseMode()) {
     banner.classList.remove("offline");
     banner.innerHTML = `
@@ -21,7 +25,18 @@ async function initAdminPage() {
       emailGroup.style.display = "flex";
       emailInput.required = true;
     }
+  } else if (window.BloomstarSupabase?.hasKeys?.()) {
+    banner.classList.add("offline");
+    banner.innerHTML = `
+      <span><strong>Supabase SDK Blocked or Offline:</strong> Could not load the Supabase script from CDN. Please check internet/adblocker and refresh.</span>
+      <a href="gallery.html" class="btn btn-outline btn-sm">View Gallery</a>
+    `;
+    if (emailGroup && emailInput) {
+      emailGroup.style.display = "flex";
+      emailInput.required = true;
+    }
   } else {
+    if (emailGroup) emailGroup.style.display = "none";
     await BloomstarApp.checkBackendHealth();
     if (BloomstarApp.isBackendAvailable) {
       banner.classList.remove("offline");

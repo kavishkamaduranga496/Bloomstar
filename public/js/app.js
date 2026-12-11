@@ -43,6 +43,9 @@ const BloomstarApp = {
   },
 
   async fetchSiteData() {
+    if (window.BloomstarSupabase?.hasKeys?.()) {
+      await BloomstarSupabase.ensureSdkLoaded();
+    }
     if (window.BloomstarSupabase?.isConfigured()) {
       try {
         return await BloomstarSupabase.fetchSiteData();
